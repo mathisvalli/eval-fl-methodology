@@ -1,0 +1,11 @@
+networks:
+- src: edge
+  dst: cloud
+  delay: latency
+  rate: bandwidth
+  loss: loss
+  symmetric: True
+
+
+#test sans network emulation du tout, pour voir le min
+#checker test network...

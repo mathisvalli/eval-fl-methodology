@@ -1,0 +1,58 @@
+# All
+- hosts: cloud.*, edge.*
+  prepare:
+    - name: test activation venv
+      shell: ". /home/mvalli/flower112_venv/bin/activate"
+    - name: test version flower
+      shell: ". /home/mvalli/flower112_venv/bin/activate && python -c 'import flwr;print(flwr.__version__)'"
+
+
+# Server
+- hosts: cloud.FLServer.*
+  launch:
+    - debug:
+        msg: "activation venv + Starting FLServer: {{ _self.url }}"
+    - shell: ". /home/mvalli/flower112_venv/bin/activate && cd /home/mvalli/fl-update && python artifacts/start_server.py strategy={{strategy}} client={{client}} dataset={{dataset}} model={{model}} local_epochs={{local_epochs}} fraction_fit={{fraction_fit}} batch_size={{batch_size}} max_images={{max_images}} num_rounds={{num_rounds}} num_clients=50 server_address={{ _self.url }}:8080"
+      async: 360000
+      poll: 0
+
+
+# Clients
+- hosts: edge.*
+  depends_on:
+    - service_selector: "cloud.FLServer.*"
+      grouping: "round_robin"
+      prefix: "server"
+  launch:
+    - debug:
+        msg: "activation venv + Starting FLClient: server at {{ server.url }}"
+    - shell: "{% for thishost in play_hosts %}
+                {% if inventory_hostname==thishost %}
+                 . /home/mvalli/flower112_venv/bin/activate && cd /home/mvalli/fl-update && python artifacts/start_client.py strategy={{strategy}} client={{client}} dataset={{dataset}} model={{model}} local_epochs={{local_epochs}} fraction_fit={{fraction_fit}} batch_size={{batch_size}} max_images={{max_images}} num_rounds={{num_rounds}} num_clients=50 server_address={{ server.url }}:8080 cid={{ (1) * (loop.index - 1) + item + 0 }}
+                {% endif %}
+              {% endfor %}"
+      async: 360000
+      poll: 0
+      loop: "{{ range(0, 1 )|list }}"
+
+# Wait for la fin du server
+- hosts: cloud.FLServer.*
+  launch:
+    - debug:
+        msg: "Attente de la fin du serveur"
+    - name: Wait for server to finish
+      wait_for:
+        path: /home/mvalli/fl-update/fini.fini
+        state: present
+        sleep: 10
+        timeout: 360000
+
+# Remove file fini.fin
+#- hosts: cloud.FLServer.*
+#  finalize:
+#    - debug:
+#        msg: "nettoyage"
+#    - shell: "rm -f /home/mvalli/fl-deploy/artifacts/fini.fini & rm -f /home/mvalli/fl-deploy/artifacts/output_dir.txt"
+
+
+# faut rajouter finalize qui rm et rsync ce qu'il faut...?

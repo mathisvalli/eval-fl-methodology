@@ -1,0 +1,24 @@
+---
+identifier_run: run_0
+server_address: localhost:8080
+cid: 0
+
+num_clients: 50
+dirichlet_alpha: 0.1
+num_rounds: 1
+num_cpus: 1
+num_gpus: 1
+batch_size: 64
+device: cuda
+
+#max_images: 999999
+max_images: 512
+local_epochs: 1
+fraction_fit: 0.2
+
+defaults:
+  - _self_ # Add this line
+  - strategy: fedavg
+  - client: fedavg
+  - model: resnet18
+  - dataset: CIFAR10

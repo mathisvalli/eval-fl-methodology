@@ -1,0 +1,9 @@
+---
+_target_: artifacts.dataset.DatasetAdultCensusIncome
+name: fraud_detection
+dataset: rohan-chandrashekar/fraud_detection
+
+partitioner_type : iid # direchlet ou n'importe quoi d'autre fait iid
+
+
+# juste pour choisir la bonne branche dans main.py I guess, puis après dans start_server et start_client

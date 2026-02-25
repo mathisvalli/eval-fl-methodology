@@ -1,0 +1,31 @@
+job_name: ${ job_name }
+
+strategy: ${ strategy }
+client: ${ client }
+dataset: ${ dataset }
+model: ${ model }
+
+local_epochs: ${ local_epochs }
+fraction_fit: ${ fraction_fit }
+batch_size: ${ batch_size }
+max_images: ${ max_images }
+
+temps_reservation: "${ temps_reservation }"
+debut_reservation: "${ debut_reservation }"
+
+cluster_A: "${ cluster_A }"
+num_clients_A: ${ num_clients_A }
+cluster_B: "${ cluster_B }"
+num_clients_B: ${ num_clients_B }
+cluster_C: "${ cluster_C }"
+num_clients_C: ${ num_clients_C }
+cluster_D: "${ cluster_D }"
+num_clients_D: ${ num_clients_D }
+cluster_E: "${ cluster_E }"
+num_clients_E: ${ num_clients_E }
+
+latency: "${ latency }"
+bandwidth: "${ bandwidth }"
+loss: "${ loss }"
+
+num_rounds: ${ num_rounds }

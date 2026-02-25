@@ -1,0 +1,51 @@
+---
+environment:
+  job_name: job_name
+  walltime: temps_reservation
+  g5k:
+    reservation: debut_reservation
+    job_type: ["deploy"]
+    env_name: "debian12-x64-big"
+    monitor: ".*watt.*"
+
+kwollect:
+  metrics:
+    - all
+  step: launch
+
+# chiclet : amd epyc 7301
+# chifflot : intel xeon gold 6126 + nvidia tesla P100 ou V100
+# ecotype : intel xeon e5-2630L v4
+# econome : intel xeon e5-2660
+# gros : intel xeon gold 5220
+# paradoxe : intel xeon gold 5320
+# parasilo : intel xeon E5-2630 v3
+
+layers:
+- name: cloud
+  services:
+  - name: FLServer
+    cluster: "chifflot"
+    quantity: 1
+
+- name: edge
+  services:
+  - name: FLClientA
+    quantity: num_clients_A
+    cluster: cluster_A
+  - name: FLClientB
+    quantity: num_clients_B
+    cluster: cluster_B
+  - name: FLClientC
+    quantity: num_clients_C
+    cluster: cluster_C
+  - name: FLClientD
+    quantity: num_clients_D
+    cluster: cluster_D
+  - name: FLClientE
+    quantity: num_clients_E
+    cluster: cluster_E
+
+
+
+

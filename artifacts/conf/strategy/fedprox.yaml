@@ -1,0 +1,22 @@
+---
+_target_: flwr.server.strategy.FedProx
+proximal_mu: 0.1 # The weight of the proximal term used in the optimization. 0.0
+#  makes this strategy equivalent to FedAvg, and the higher the coefficient, the more
+#  regularization will be used (that is, the client parameters will need to be
+#  closer to the server parameters during training).
+
+fraction_fit: ${fraction_fit}
+fraction_evaluate: 0 # mettre 0 si on veut pas tester sur les clients..., faudrait ajouter un test au niveau du serveur du coup
+min_available_clients: 50 # 2 par défaut, pour min_fit et min_eval aussi
+min_fit_clients: 1 # 2 par défaut
+accept_failures: False
+on_fit_config_fn:
+  _target_: artifacts.server.fedavg_get_on_fit_config_fn
+  learning_rate: 0.01
+  num_epochs: ${local_epochs}
+  max_images: ${max_images} # nombre d'images max sur lequel on train le modèle, pour cap le poids des gros clients, mettre multiple de batch_size
+#  peut etre mettre un param max_time, on train pendant un certain temps sur le client?
+#  proximal_mu: ${strategy.proximal_mu}
+evaluate_metrics_aggregation_fn:
+  _target_: artifacts.server.weighted_average
+  _partial_: true

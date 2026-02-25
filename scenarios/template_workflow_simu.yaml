@@ -1,0 +1,31 @@
+# All
+- hosts: cloud.*, edge.*
+  prepare:
+    - name: test activation venv
+      shell: ". /home/mvalli/flower112_venv/bin/activate"
+    - name: test version flower
+      shell: ". /home/mvalli/flower112_venv/bin/activate && python -c 'import flwr;print(flwr.__version__)'"
+
+
+# Server
+- hosts: cloud.FLServer.*
+  launch:
+    - debug:
+        msg: "activation venv + Starting FLServer: {{ _self.url }}"
+    - shell: ". /home/mvalli/flower112_venv/bin/activate && cd /home/mvalli/fl-update && python artifacts/start_simu.py strategy={{strategy}} client={{client}} dataset={{dataset}} model={{model}} local_epochs={{local_epochs}} fraction_fit={{fraction_fit}} batch_size={{batch_size}} max_images={{max_images}} num_rounds={{num_rounds}} num_clients=50 server_address={{ _self.url }}:8080"
+      async: 360000
+      poll: 0
+
+
+
+# Wait for la fin du server
+- hosts: cloud.FLServer.*
+  launch:
+    - debug:
+        msg: "Attente de la fin du serveur"
+    - name: Wait for server to finish
+      wait_for:
+        path: /home/mvalli/fl-update/fini.fini
+        state: present
+        sleep: 10
+        timeout: 360000

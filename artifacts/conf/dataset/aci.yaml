@@ -1,0 +1,9 @@
+---
+_target_: artifacts.dataset.DatasetAdultCensusIncome
+name: adult-census-income
+dataset: scikit-learn/adult-census-income
+
+partitioner_type : iid # direchlet ou n'importe quoi d'autre fait iid
+
+
+# juste pour choisir la bonne branche dans main.py I guess, puis après dans start_server et start_client

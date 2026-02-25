@@ -1,0 +1,11 @@
+---
+_target_: artifacts.dataset.Dataset
+name: fashion_mnist
+dataset: fashion_mnist
+num_classes: 10
+image_column_name: image
+partition_by: label
+num_clients: ${num_clients}
+dirichlet_alpha: ${dirichlet_alpha}
+batch_size: ${batch_size}
+partitioner_type: dirichlet

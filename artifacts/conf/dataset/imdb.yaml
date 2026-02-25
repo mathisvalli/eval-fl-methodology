@@ -1,0 +1,7 @@
+---
+_target_: artifacts.dataset.Dataset
+name: imdb
+dataset: stanfordnlp/imdb
+partitioner_type: iid # dirichlet, n'importe quoi = iid
+
+# juste pour choisir la bonne branche dans main.py I guess, puis après dans start_server et start_client
